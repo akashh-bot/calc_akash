@@ -1,32 +1,33 @@
 const resultInput = document.getElementById('result');
+let expression = '';
 
 function appendNumber(number) {
-    resultInput.value += number;
+  expression += number;
+  resultInput.value = expression;
 }
 
 function appendOperator(operator) {
-    if (resultInput.value === '' && operator !== '-') return;
-    const lastChar = resultInput.value.slice(-1);
-    if (['+', '-', '*', '/', '%'].includes(lastChar)) {
-        resultInput.value = resultInput.value.slice(0, -1) + operator;
-    } else {
-        resultInput.value += operator;
-    }
-}
-
-function clearDisplay() {
-    resultInput.value = '';
-}
-
-function deleteLast() {
-    resultInput.value = resultInput.value.slice(0, -1);
+  expression += operator;
+  resultInput.value = expression;
 }
 
 function calculateResult() {
-    try {
-        const result = eval(resultInput.value);
-        resultInput.value = result;
-    } catch (error) {
-        resultInput.value = 'Error';
-    }
+  try {
+    const result = eval(expression);
+    resultInput.value = result;
+    expression = '';
+  } catch (error) {
+    resultInput.value = 'Error';
+    expression = '';
+  }
+}
+
+function clearResult() {
+  expression = '';
+  resultInput.value = '';
+}
+
+function deleteLast() {
+  expression = expression.slice(0, -1);
+  resultInput.value = expression;
 }
